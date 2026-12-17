@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1>TaskFlow</h1>
+        <span>Shared Task Management System</span>
+    </header>
+
+    <main class="container">
+
+        <section class="dashboard-header">
+            <div>
+                <h2>Project Dashboard</h2>
+                <p>Organise, manage and track your tasks.</p>
+            </div>
+
+            <button class="add-btn" disabled>+ New Task</button>
+        </section>
+
+        <section class="statistics">
+
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p>0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>To Do</h3>
+                <p>0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>In Progress</h3>
+                <p>0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p>0</p>
+            </div>
+
+        </section>
+
+        <section class="task-board">
+
+            <div class="task-column">
+                <h3 class="todo">To Do</h3>
+                <p class="empty-message">No tasks yet.</p>
+            </div>
+
+            <div class="task-column">
+                <h3 class="progress">In Progress</h3>
+                <p class="empty-message">No tasks yet.</p>
+            </div>
+
+            <div class="task-column">
+                <h3 class="completed">Completed</h3>
+                <p class="empty-message">No tasks yet.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>TaskFlow | Software Development Project 2026</p>
+    </footer>
+
+</body>
+</html>
+
