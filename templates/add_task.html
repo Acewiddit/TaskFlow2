@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | New Task</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>TaskFlow</h1>
+    </header>
+
+    <main class="form-container">
+
+        <h2>Create New Task</h2>
+        <p>Enter the details of your new task.</p>
+
+        <form method="POST" action="/add">
+
+            <label for="title">Task Title</label>
+            <input type="text" id="title" name="title"
+                   maxlength="150" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description"
+                      rows="4"></textarea>
+
+            <label for="assigned_to">Assigned To</label>
+            <input type="text" id="assigned_to"
+                   name="assigned_to">
+
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                <option value="To Do">To Do</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+            <label for="due_date">Due Date</label>
+            <input type="date" id="due_date" name="due_date">
+
+            <div class="form-actions">
+                <button type="submit">Create Task</button>
+                <a href="/">Cancel</a>
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

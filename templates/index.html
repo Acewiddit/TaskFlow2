@@ -26,7 +26,10 @@
                 <p>Organise, manage and track your tasks.</p>
             </div>
 
-            <button class="add-btn" disabled>+ New Task</button>
+            <button class="add-task-btn"
+                    onclick="window.location.href='/add'">
+                + New Task
+            </button>
         </section>
 
         <section class="statistics">
@@ -57,17 +60,94 @@
 
             <div class="task-column">
                 <h3 class="todo">To Do</h3>
-                <p class="empty-message">No tasks yet.</p>
+                {% for task in todo_tasks %}
+
+                <div class="task-card">
+                    <h3>{{ task["title"] }}</h3>
+
+                    <p>{{ task["description"] }}</p>
+
+                    <p><strong>Assigned to:</strong>
+                        {{ task["assigned_to"] or "Unassigned" }}
+                    </p>
+
+                    <p><strong>Due date:</strong>
+                        {{ task["due_date"] or "Not set" }}
+                    </p>
+
+                    <span class="priority {{ task['priority'] | lower }}">
+                        {{ task["priority"] }} Priority
+                    </span>
+                </div>
+
+                {% else %}
+
+<p class="empty-message">No tasks yet.</p>
+
+{% endfor %}
+</p>
             </div>
 
             <div class="task-column">
                 <h3 class="progress">In Progress</h3>
-                <p class="empty-message">No tasks yet.</p>
+                <p class="empty-message">
+                {% for task in in_progress_tasks %}
+
+                <div class="task-card">
+                    <h3>{{ task["title"] }}</h3>
+
+                    <p>{{ task["description"] }}</p>
+
+                    <p><strong>Assigned to:</strong>
+                        {{ task["assigned_to"] or "Unassigned" }}
+                    </p>
+
+                    <p><strong>Due date:</strong>
+                        {{ task["due_date"] or "Not set" }}
+                    </p>
+
+                    <span class="priority {{ task['priority'] | lower }}">
+                        {{ task["priority"] }} Priority
+                    </span>
+                </div>
+
+                {% else %}
+
+<p class="empty-message">No tasks yet.</p>
+
+{% endfor %}
+</p>
             </div>
 
             <div class="task-column">
                 <h3 class="completed">Completed</h3>
-                <p class="empty-message">No tasks yet.</p>
+                <p class="empty-message">
+                {% for task in completed_tasks %}
+
+                <div class="task-card">
+                    <h3>{{ task["title"] }}</h3>
+
+                    <p>{{ task["description"] }}</p>
+
+                    <p><strong>Assigned to:</strong>
+                        {{ task["assigned_to"] or "Unassigned" }}
+                    </p>
+
+                    <p><strong>Due date:</strong>
+                        {{ task["due_date"] or "Not set" }}
+                    </p>
+
+                    <span class="priority {{ task['priority'] | lower }}">
+                        {{ task["priority"] }} Priority
+                    </span>
+                </div>
+
+                {% else %}
+
+<p class="empty-message">No tasks yet.</p>
+
+{% endfor %}
+</p>
             </div>
 
         </section>
