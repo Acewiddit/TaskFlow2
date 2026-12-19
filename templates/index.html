@@ -1,11 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TaskFlow | Dashboard</title>
+    <title>TaskFlow | Project Dashboard</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
@@ -13,14 +13,17 @@
 
 <body>
 
-    <header class="navbar">
+    <!-- Website header -->
+    <header>
         <h1>TaskFlow</h1>
-        <span>Shared Task Management System</span>
+        <p>Shared Task Management System</p>
     </header>
 
     <main class="container">
 
+        <!-- Dashboard heading -->
         <section class="dashboard-header">
+
             <div>
                 <h2>Project Dashboard</h2>
                 <p>Organise, manage and track your tasks.</p>
@@ -30,9 +33,11 @@
                     onclick="window.location.href='/add'">
                 + New Task
             </button>
+
         </section>
 
-        <section class="statistics">
+        <!-- Dashboard statistics -->
+        <section class="stats">
 
             <div class="stat-card">
                 <h3>Total Tasks</h3>
@@ -56,108 +61,185 @@
 
         </section>
 
+        <!-- Task management board -->
         <section class="task-board">
 
+            <!-- TO DO COLUMN -->
             <div class="task-column">
+
                 <h3 class="todo">To Do</h3>
+
                 {% for task in todo_tasks %}
 
                 <div class="task-card">
+
                     <h3>{{ task["title"] }}</h3>
 
                     <p>{{ task["description"] }}</p>
 
-                    <p><strong>Assigned to:</strong>
+                    <p>
+                        <strong>Assigned to:</strong>
                         {{ task["assigned_to"] or "Unassigned" }}
                     </p>
 
-                    <p><strong>Due date:</strong>
+                    <p>
+                        <strong>Due date:</strong>
                         {{ task["due_date"] or "Not set" }}
                     </p>
 
                     <span class="priority {{ task['priority'] | lower }}">
                         {{ task["priority"] }} Priority
                     </span>
+
+                    <div class="task-actions">
+
+                        <a class="edit-btn"
+                           href="{{ url_for('edit_task', task_id=task['id']) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_task', task_id=task['id']) }}"
+                              onsubmit="return confirm('Are you sure you want to delete this task?');">
+
+                            <button type="submit" class="delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
                 </div>
 
                 {% else %}
 
-<p class="empty-message">No tasks yet.</p>
+                <p class="empty-message">No tasks yet.</p>
 
-{% endfor %}
-</p>
+                {% endfor %}
+
             </div>
 
+            <!-- IN PROGRESS COLUMN -->
             <div class="task-column">
-                <h3 class="progress">In Progress</h3>
-                <p class="empty-message">
+
+                <h3 class="in-progress">In Progress</h3>
+
                 {% for task in in_progress_tasks %}
 
                 <div class="task-card">
+
                     <h3>{{ task["title"] }}</h3>
 
                     <p>{{ task["description"] }}</p>
 
-                    <p><strong>Assigned to:</strong>
+                    <p>
+                        <strong>Assigned to:</strong>
                         {{ task["assigned_to"] or "Unassigned" }}
                     </p>
 
-                    <p><strong>Due date:</strong>
+                    <p>
+                        <strong>Due date:</strong>
                         {{ task["due_date"] or "Not set" }}
                     </p>
 
                     <span class="priority {{ task['priority'] | lower }}">
                         {{ task["priority"] }} Priority
                     </span>
+
+                    <div class="task-actions">
+
+                        <a class="edit-btn"
+                           href="{{ url_for('edit_task', task_id=task['id']) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_task', task_id=task['id']) }}"
+                              onsubmit="return confirm('Are you sure you want to delete this task?');">
+
+                            <button type="submit" class="delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
                 </div>
 
                 {% else %}
 
-<p class="empty-message">No tasks yet.</p>
+                <p class="empty-message">No tasks yet.</p>
 
-{% endfor %}
-</p>
+                {% endfor %}
+
             </div>
 
+            <!-- COMPLETED COLUMN -->
             <div class="task-column">
+
                 <h3 class="completed">Completed</h3>
-                <p class="empty-message">
+
                 {% for task in completed_tasks %}
 
                 <div class="task-card">
+
                     <h3>{{ task["title"] }}</h3>
 
                     <p>{{ task["description"] }}</p>
 
-                    <p><strong>Assigned to:</strong>
+                    <p>
+                        <strong>Assigned to:</strong>
                         {{ task["assigned_to"] or "Unassigned" }}
                     </p>
 
-                    <p><strong>Due date:</strong>
+                    <p>
+                        <strong>Due date:</strong>
                         {{ task["due_date"] or "Not set" }}
                     </p>
 
                     <span class="priority {{ task['priority'] | lower }}">
                         {{ task["priority"] }} Priority
                     </span>
+
+                    <div class="task-actions">
+
+                        <a class="edit-btn"
+                           href="{{ url_for('edit_task', task_id=task['id']) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_task', task_id=task['id']) }}"
+                              onsubmit="return confirm('Are you sure you want to delete this task?');">
+
+                            <button type="submit" class="delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
                 </div>
 
                 {% else %}
 
-<p class="empty-message">No tasks yet.</p>
+                <p class="empty-message">No tasks yet.</p>
 
-{% endfor %}
-</p>
+                {% endfor %}
+
             </div>
 
         </section>
 
     </main>
 
+    <!-- Website footer -->
     <footer>
         <p>TaskFlow | Software Development Project 2026</p>
     </footer>
 
 </body>
 </html>
-
