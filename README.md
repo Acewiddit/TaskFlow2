@@ -577,6 +577,4 @@ Open-source libraries and technical documentation were used to support the devel
 
 OpenAI ChatGPT was used to assist with development guidance, code generation, debugging, testing plans and documentation drafting. The extent of assistance should be declared in accordance with the University's academic integrity and assessment requirements.
 
-## 25. Academic Purpose
 
-TaskFlow was developed as part of the Software Development 1 module at the University of Hertfordshire for academic assessment purposes.
