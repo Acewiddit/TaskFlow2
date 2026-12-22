@@ -575,6 +575,6 @@ Although public deployment and additional production security measures remain ou
 
 Open-source libraries and technical documentation were used to support the development of this academic project.
 
-OpenAI ChatGPT was used to assist with development guidance, code generation, debugging, testing plans and documentation drafting. The extent of assistance should be declared in accordance with the University's academic integrity and assessment requirements.
+
 
 
